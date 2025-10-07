@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Asynchronous Programming Activity</title>
+    <style>
+        body {
+            background-color: #959292;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Asynchronous Programming Activity</h2>
+    <input id="userInput" placeholder="Input a number">
+    <button onclick="runCode()">Submit</button>
+    <p id="output"></p>
+
+    <script>
+        // A. Empty name check
+        /*
+        function runCode() {
+          let name = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            if (name === "") reject("Input is empty!");
+            else resolve(name);
+          });
+
+          promise
+            .then(res => output.textContent = "Good day, " + res + "!")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // B. Delay 5s then greet
+        /*
+        function runCode() {
+          let name = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            if (name === "") reject("Input is empty!");
+            else setTimeout(() => resolve(name), 5000);
+          });
+
+          promise
+            .then(res => output.textContent = "Good day, " + res + "!")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // C. Delay 7s then greet
+        /*
+        function runCode() {
+          let name = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            if (name === "") reject("Input is empty!");
+            else setTimeout(() => resolve(name), 7000);
+          });
+
+          promise
+            .then(res => output.textContent = "Good day, " + res + "!")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // D. Uppercase name
+        /*
+        function runCode() {
+          let name = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            if (name === "") reject("Input is empty!");
+            else resolve(name.toUpperCase());
+          });
+
+          promise
+            .then(res => output.textContent = "Good day, " + res + "!")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // E. Uppercase, must be 5+ chars
+        /*
+        function runCode() {
+          let name = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            if (name === "" || name.length < 5)
+              reject("Must be at least 5 characters!");
+            else resolve(name.toUpperCase());
+          });
+
+          promise
+            .then(res => output.textContent = "Good day, " + res + "!")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // F. Reverse name (5+ chars)
+        /*
+        function runCode() {
+          let name = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            if (name === "" || name.length < 5)
+              reject("Must be at least 5 characters!");
+            else {
+              let reversed = name.split("").reverse().join("");
+              resolve(reversed);
+            }
+          });
+
+          promise
+            .then(res => output.textContent = "Good day, " + res + "!")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // G. Square an integer
+        /*
+        function runCode() {
+          let num = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            let intNum = parseInt(num);
+            if (isNaN(intNum)) reject("Not an integer!");
+            else resolve(intNum * intNum);
+          });
+
+          promise
+            .then(res => output.textContent = num + " is " + res + " when doubled.")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // H. Cube an integer (after 5s)
+        /*
+        function runCode() {
+          let num = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+
+          let promise = new Promise((resolve, reject) => {
+            let intNum = parseInt(num);
+            if (isNaN(intNum)) reject("Not an integer!");
+            else setTimeout(() => resolve(intNum ** 3), 5000);
+          });
+
+          promise
+            .then(res => output.textContent = num + " is " + res + " when cubed.")
+            .catch(err => output.textContent = err);
+        }
+        */
+
+        // I. Number between 1–10 (3 tries)
+        /*
+        let attempts = 0;
+        function runCode() {
+          let num = document.getElementById("userInput").value;
+          let output = document.getElementById("output");
+          let intNum = parseInt(num);
+
+          let promise = new Promise((resolve, reject) => {
+            if (isNaN(intNum) || intNum < 1 || intNum > 10) reject("Invalid number!");
+            else resolve(intNum);
+          });
+
+          promise
+            .then(res => {
+              output.textContent = "Yes " + res + " is between 1 and 10.";
+              attempts = 0;
+            })
+            .catch(() => {
+              attempts++;
+              if (attempts >= 3)
+                output.textContent = "You already failed three times, no more chances.";
+              else
+                output.textContent = "Try again. Attempt " + attempts + "/3.";
+            });
+        }
+        */
+    </script>
